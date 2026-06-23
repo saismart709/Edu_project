@@ -81,7 +81,7 @@ const Dashboard: React.FC = () => {
         <div className="mt-6 flex flex-wrap gap-4">
           <div className="flex items-center text-blue-100">
             <Globe className="h-4 w-4 mr-2" />
-            <span className="text-sm">Works Offline</span>
+            <span className="text-sm">Works Online</span>
           </div>
           <div className="flex items-center text-blue-100">
             <CheckCircle className="h-4 w-4 mr-2" />
