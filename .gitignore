@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+*.mp4
+__pycache__/
+*.pyc
