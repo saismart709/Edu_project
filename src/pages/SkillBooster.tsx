@@ -702,7 +702,7 @@ type ActiveLessonState =
 // ──────────────────────── Main SkillBooster Component ───────────────────────
 
 const SkillBooster: React.FC = () => {
-  const { user, completeSkill } = useUser();
+  const { user, completeSkill, resetSkill } = useUser();
   const [selectedModule, setSelectedModule] = useState<SkillModule | null>(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activePanel, setActivePanel] = useState<ActiveLessonState>(null);
@@ -1182,17 +1182,30 @@ const SkillBooster: React.FC = () => {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => handleStartModule(module)}
-                  disabled={isCompleted}
-                  className={`w-full py-2 px-4 rounded-lg font-medium transition-colors ${
-                    isCompleted
-                      ? 'bg-gray-100 text-gray-500 cursor-not-allowed'
-                      : 'bg-blue-600 text-white hover:bg-blue-700'
-                  }`}
-                >
-                  {isCompleted ? 'Completed ✓' : 'Start Learning'}
-                </button>
+                {isCompleted ? (
+                  <div className="flex gap-2">
+                    <button
+                      disabled
+                      className="flex-1 py-2 px-4 rounded-lg font-medium transition-colors bg-gray-100 text-gray-500 cursor-not-allowed"
+                    >
+                      Completed ✓
+                    </button>
+                    <button
+                      onClick={() => resetSkill(module.id)}
+                      className="px-4 py-2 rounded-lg font-medium transition-colors bg-blue-100 text-blue-600 hover:bg-blue-200 flex items-center justify-center"
+                      title="Reload lesson"
+                    >
+                      <RotateCcw className="h-5 w-5" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => handleStartModule(module)}
+                    className="w-full py-2 px-4 rounded-lg font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700"
+                  >
+                    Start Learning
+                  </button>
+                )}
               </div>
             </div>
           );

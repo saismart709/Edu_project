@@ -12,22 +12,29 @@ import {
   User,
   Menu,
   X,
-  Globe
+  Globe,
+  Languages
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const { t, i18n } = useTranslation();
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(i18n.language === 'en' ? 'te' : 'en');
+  };
 
   const navItems = [
-    { path: '/', icon: Home, label: 'Dashboard' },
-    { path: '/assessment', icon: ClipboardList, label: 'Assessment' },
-    { path: '/career-paths', icon: TrendingUp, label: 'Careers' },
-    { path: '/courses', icon: BookOpen, label: 'Courses' },
-    { path: '/scholarships', icon: Award, label: 'Scholarships' },
-    { path: '/skill-booster', icon: Zap, label: 'Skills' },
-    { path: '/mentors', icon: Users, label: 'Mentors' },
-    { path: '/profile', icon: User, label: 'Profile' }
+    { path: '/', icon: Home, label: t('nav.dashboard') },
+    { path: '/assessment', icon: ClipboardList, label: t('nav.assessment') },
+    { path: '/career-paths', icon: TrendingUp, label: t('nav.careerPaths') },
+    { path: '/courses', icon: BookOpen, label: t('nav.courses') },
+    { path: '/scholarships', icon: Award, label: t('nav.scholarships') },
+    { path: '/skill-booster', icon: Zap, label: t('nav.skillBooster') },
+    { path: '/mentors', icon: Users, label: t('nav.mentors') },
+    { path: '/profile', icon: User, label: t('nav.profile') }
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -60,6 +67,16 @@ const Navbar: React.FC = () => {
               ))}
             </div>
 
+            <div className="flex items-center space-x-4">
+              <button
+                onClick={toggleLanguage}
+                className="flex items-center px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors"
+                aria-label="Toggle language"
+              >
+                <Languages className="h-4 w-4 mr-2" />
+                {i18n.language === 'en' ? 'తెలుగు' : 'English'}
+              </button>
+
             <Link
               to="/profile"
               className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -69,9 +86,10 @@ const Navbar: React.FC = () => {
               }`}
             >
               <User className="h-4 w-4 mr-2" />
-              Profile
+              {t('nav.profile')}
             </Link>
           </div>
+        </div>
         </div>
       </nav>
 

@@ -13,36 +13,38 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { useUser } from '../context/UserContext';
+import { useTranslation } from 'react-i18next';
 
 const Dashboard: React.FC = () => {
   const { user } = useUser();
+  const { t } = useTranslation();
 
   const quickActions = [
     {
-      title: 'Take Career Assessment',
-      description: 'Discover your strengths and interests',
+      title: t('home.takeAssessment'),
+      description: t('home.assessmentDesc'),
       icon: Target,
       link: '/assessment',
       color: 'bg-blue-500',
       completed: user?.completedAssessment
     },
     {
-      title: 'Explore Career Paths',
-      description: 'Find careers that match your profile',
+      title: t('home.exploreCareers'),
+      description: t('home.exploreCareersDesc'),
       icon: TrendingUp,
       link: '/career-paths',
       color: 'bg-green-500'
     },
     {
-      title: 'Find Courses',
-      description: 'Upskill with free and paid courses',
+      title: t('home.findCourses'),
+      description: t('home.findCoursesDesc'),
       icon: BookOpen,
       link: '/courses',
       color: 'bg-purple-500'
     },
     {
-      title: 'Apply for Scholarships',
-      description: 'Get financial aid for your education',
+      title: t('home.applyScholarships'),
+      description: t('home.applyScholarshipsDesc'),
       icon: Award,
       link: '/scholarships',
       color: 'bg-orange-500'
@@ -50,10 +52,10 @@ const Dashboard: React.FC = () => {
   ];
 
   const stats = [
-    { label: 'Career Paths', value: '50+', icon: TrendingUp },
-    { label: 'Free Courses', value: '500+', icon: BookOpen },
-    { label: 'Scholarships', value: '100+', icon: Award },
-    { label: 'Mentors', value: '200+', icon: Users }
+    { label: t('nav.careerPaths'), value: '50+', icon: TrendingUp },
+    { label: t('nav.courses'), value: '500+', icon: BookOpen },
+    { label: t('nav.scholarships'), value: '100+', icon: Award },
+    { label: t('nav.mentors'), value: '200+', icon: Users }
   ];
 
   return (
@@ -64,10 +66,10 @@ const Dashboard: React.FC = () => {
           <Brain className="h-12 w-12 mr-4" />
           <div>
             <h1 className="text-2xl md:text-3xl font-bold">
-              Welcome to EduVerse
+              {t('home.welcome')}
             </h1>
             <p className="text-blue-100 text-sm md:text-base">
-              AI-Powered Career Guidance for Rural Students
+              {t('home.tagline')}
             </p>
           </div>
         </div>
@@ -81,22 +83,22 @@ const Dashboard: React.FC = () => {
         <div className="mt-6 flex flex-wrap gap-4">
           <div className="flex items-center text-blue-100">
             <Globe className="h-4 w-4 mr-2" />
-            <span className="text-sm">Works Online</span>
+            <span className="text-sm">{t('home.worksOnline')}</span>
           </div>
           <div className="flex items-center text-blue-100">
             <CheckCircle className="h-4 w-4 mr-2" />
-            <span className="text-sm">Local Language Support</span>
+            <span className="text-sm">{t('home.localLanguage')}</span>
           </div>
           <div className="flex items-center text-blue-100">
             <Zap className="h-4 w-4 mr-2" />
-            <span className="text-sm">AI-Powered Recommendations</span>
+            <span className="text-sm">{t('home.aiRecommendations')}</span>
           </div>
         </div>
       </div>
 
       {/* Quick Actions */}
       <div className="mb-8">
-        <h2 className="text-2xl font-bold text-gray-900 mb-6">Get Started</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('home.getStarted')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {quickActions.map((action, index) => (
             <Link
@@ -115,7 +117,7 @@ const Dashboard: React.FC = () => {
               <h3 className="font-semibold text-gray-900 mb-2">{action.title}</h3>
               <p className="text-sm text-gray-600 mb-4">{action.description}</p>
               <div className="flex items-center text-blue-600 group-hover:text-blue-700">
-                <span className="text-sm font-medium">Start Now</span>
+                <span className="text-sm font-medium">{t('home.startNow')}</span>
                 <ArrowRight className="h-4 w-4 ml-2 group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
@@ -125,7 +127,7 @@ const Dashboard: React.FC = () => {
 
       {/* Stats Section */}
       <div className="bg-white rounded-lg shadow-md p-6 mb-8">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Platform Statistics</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-6">{t('home.platformStats')}</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((stat, index) => (
             <div key={index} className="text-center">
@@ -141,33 +143,33 @@ const Dashboard: React.FC = () => {
 
       {/* Features Overview */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Why Choose EduVerse?</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-6">{t('home.whyChoose')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="text-center">
             <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
               <Brain className="h-8 w-8 text-blue-600" />
             </div>
-            <h3 className="font-semibold text-gray-900 mb-2">AI-Powered Guidance</h3>
+            <h3 className="font-semibold text-gray-900 mb-2">{t('home.aiGuidance')}</h3>
             <p className="text-sm text-gray-600">
-              Get personalized career recommendations based on your interests and strengths
+              {t('home.aiGuidanceDesc')}
             </p>
           </div>
           <div className="text-center">
             <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
               <Globe className="h-8 w-8 text-green-600" />
             </div>
-            <h3 className="font-semibold text-gray-900 mb-2">Offline Access</h3>
+            <h3 className="font-semibold text-gray-900 mb-2">{t('home.offlineAccess')}</h3>
             <p className="text-sm text-gray-600">
-              Access content even in low-connectivity areas with our offline-first design
+              {t('home.offlineAccessDesc')}
             </p>
           </div>
           <div className="text-center">
             <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
               <Zap className="h-8 w-8 text-purple-600" />
             </div>
-            <h3 className="font-semibold text-gray-900 mb-2">Skill Development</h3>
+            <h3 className="font-semibold text-gray-900 mb-2">{t('home.skillDev')}</h3>
             <p className="text-sm text-gray-600">
-              15-minute daily modules to build job-ready skills at your own pace
+              {t('home.skillDevDesc')}
             </p>
           </div>
         </div>

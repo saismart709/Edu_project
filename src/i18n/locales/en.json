@@ -1,0 +1,37 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "assessment": "Assessment",
+    "careerPaths": "Career Paths",
+    "courses": "Courses",
+    "scholarships": "Scholarships",
+    "skillBooster": "Skill Booster",
+    "mentors": "Mentors",
+    "profile": "Profile"
+  },
+  "home": {
+    "welcome": "Welcome to EduVerse",
+    "tagline": "AI-Powered Career Guidance for Rural Students",
+    "worksOnline": "Works Online",
+    "localLanguage": "Local Language Support",
+    "aiRecommendations": "AI-Powered Recommendations",
+    "getStarted": "Get Started",
+    "takeAssessment": "Take Career Assessment",
+    "assessmentDesc": "Discover your strengths and interests",
+    "exploreCareers": "Explore Career Paths",
+    "exploreCareersDesc": "Find careers that match your profile",
+    "findCourses": "Find Courses",
+    "findCoursesDesc": "Upskill with free and paid courses",
+    "applyScholarships": "Apply for Scholarships",
+    "applyScholarshipsDesc": "Get financial aid for your education",
+    "startNow": "Start Now",
+    "platformStats": "Platform Statistics",
+    "whyChoose": "Why Choose EduVerse?",
+    "aiGuidance": "AI-Powered Guidance",
+    "aiGuidanceDesc": "Get personalized career recommendations based on your interests and strengths",
+    "offlineAccess": "Offline Access",
+    "offlineAccessDesc": "Access content even in low-connectivity areas with our offline-first design",
+    "skillDev": "Skill Development",
+    "skillDevDesc": "15-minute daily modules to build job-ready skills at your own pace"
+  }
+}

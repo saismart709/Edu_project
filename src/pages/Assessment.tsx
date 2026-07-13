@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Target, Clock } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Target, Clock, Award, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useCareer } from '../context/CareerContext';
 
 interface Question {
   id: number;
@@ -10,6 +12,10 @@ interface Question {
 const CareerAssessment: React.FC = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [recommendedCareerId, setRecommendedCareerId] = useState<string | null>(null);
+
+  const navigate = useNavigate();
+  const { getCareerById } = useCareer();
 
   const questions: Question[] = [
     {
@@ -148,9 +154,22 @@ const CareerAssessment: React.FC = () => {
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(prev => prev + 1);
     } else {
-      // Submit assessment
-      console.log("Assessment completed", answers);
-      alert("Assessment completed! Results will be shown shortly.");
+      // Calculate assessment result
+      let dataScore = 0;
+      let cyberScore = 0;
+      let gameScore = 0;
+
+      Object.values(answers).forEach((answerIndex) => {
+        if (answerIndex === 0 || answerIndex === 3) dataScore++; // Analytical / Data
+        else if (answerIndex === 4 || answerIndex === 2) cyberScore++; // Technical / Systems
+        else if (answerIndex === 1) gameScore++; // Creative / Design
+      });
+
+      let topCareer = 'data-scientist'; // Default
+      if (cyberScore > dataScore && cyberScore > gameScore) topCareer = 'cybersecurity-specialist';
+      if (gameScore > dataScore && gameScore > cyberScore) topCareer = 'game-developer';
+
+      setRecommendedCareerId(topCareer);
     }
   };
 
@@ -161,6 +180,46 @@ const CareerAssessment: React.FC = () => {
   };
 
   const isNextDisabled = answers[currentQuestion] === undefined;
+
+  if (recommendedCareerId) {
+    const recommendedCareer = getCareerById(recommendedCareerId);
+    
+    return (
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 text-center p-10 animate-fade-in-up">
+          <div className="inline-flex items-center justify-center w-24 h-24 bg-blue-100 text-blue-600 rounded-full mb-6">
+            <Award size={48} />
+          </div>
+          <h1 className="text-3xl font-bold text-gray-900 mb-4">Your Recommended Career</h1>
+          <h2 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mb-6">
+            {recommendedCareer?.title || 'Technology Professional'}
+          </h2>
+          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+            {recommendedCareer?.description}
+          </p>
+          
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <button
+              onClick={() => navigate(`/roadmap/${recommendedCareerId}`)}
+              className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium shadow-md transition-colors flex items-center justify-center"
+            >
+              View My Roadmap <ArrowRight className="ml-2 h-5 w-5" />
+            </button>
+            <button
+              onClick={() => {
+                setRecommendedCareerId(null);
+                setCurrentQuestion(0);
+                setAnswers({});
+              }}
+              className="px-8 py-3 bg-white border-2 border-gray-200 hover:border-gray-300 text-gray-700 rounded-xl font-medium transition-colors"
+            >
+              Retake Assessment
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

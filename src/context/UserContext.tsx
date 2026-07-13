@@ -30,6 +30,7 @@ interface UserContextType {
   completeAssessment: (result: AssessmentResult) => void;
   enrollInCourse: (courseId: string) => void;
   completeSkill: (skillId: string) => void;
+  resetSkill: (skillId: string) => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -89,9 +90,16 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
   };
 
   const completeSkill = (skillId: string) => {
-    setUser(prev => prev ? {
+    setUser(prev => prev && !prev.completedSkills.includes(skillId) ? {
       ...prev,
       completedSkills: [...prev.completedSkills, skillId]
+    } : prev);
+  };
+
+  const resetSkill = (skillId: string) => {
+    setUser(prev => prev ? {
+      ...prev,
+      completedSkills: prev.completedSkills.filter(id => id !== skillId)
     } : null);
   };
 
@@ -101,7 +109,8 @@ export const UserProvider: React.FC<UserProviderProps> = ({ children }) => {
       updateUser,
       completeAssessment,
       enrollInCourse,
-      completeSkill
+      completeSkill,
+      resetSkill
     }}>
       {children}
     </UserContext.Provider>

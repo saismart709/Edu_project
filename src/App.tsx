@@ -10,8 +10,10 @@ import Scholarships from './pages/Scholarships';
 import SkillBooster from './pages/SkillBooster';
 import Mentors from './pages/Mentors';
 import Profile from './pages/Profile';
+import CourseModule from './pages/CourseModule';
 import { UserProvider } from './context/UserContext';
 import { CareerProvider } from './context/CareerContext';
+import './i18n/i18n';
 
 function App() {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
@@ -51,6 +53,7 @@ function App() {
                 <Route path="/skill-booster" element={<SkillBooster />} />
                 <Route path="/mentors" element={<Mentors />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/course-module" element={<CourseModule />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>
