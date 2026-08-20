@@ -3,8 +3,8 @@
 
 > A modern, responsive educational platform designed to help students **learn new skills, follow structured learning paths, assess their knowledge, explore career opportunities, and connect with mentors**.
 
-🌐 **Live Demo:** https://eduproject-one.vercel.app/
-📦 **GitHub:** https://github.com/saismart709/Edu_project
+🌐 **Live Demo:** https://eduproject-one.vercel.app/**
+📦 **GitHub:** https://github.com/saismart709/Edu_project**
 
 ---
 
