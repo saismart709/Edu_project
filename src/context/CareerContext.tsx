@@ -186,7 +186,7 @@ const courses: Course[] = [
     skills: ['Python', 'Programming Basics'],
     language: 'English',
     certificateAvailable: true,
-    url: 'https://coursera.org/python-beginners'
+    url: 'https://www.coursera.org/specializations/python'
   },
   {
     id: 'data-science-intro',

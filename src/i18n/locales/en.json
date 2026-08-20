@@ -33,5 +33,134 @@
     "offlineAccessDesc": "Access content even in low-connectivity areas with our offline-first design",
     "skillDev": "Skill Development",
     "skillDevDesc": "15-minute daily modules to build job-ready skills at your own pace"
+  },
+  "assessmentPage": {
+    "title": "Career Assessment",
+    "subtitle": "Discover your strengths and interests to find the right career path",
+    "questionOf": "Question {{current}} of {{total}}",
+    "complete": "{{progress}}% Complete",
+    "previous": "Previous",
+    "next": "Next",
+    "completeAssessment": "Complete Assessment",
+    "whatWeAssess": "What we assess",
+    "whatWeAssessDesc": "Your interests, skills, values, and personality traits",
+    "timeCommitment": "Time commitment",
+    "timeCommitmentDesc": "Takes about 10-15 minutes to complete",
+    "yourProgress": "Your progress",
+    "yourRecommendedCareer": "Your Recommended Career",
+    "viewRoadmap": "View My Roadmap",
+    "retakeAssessment": "Retake Assessment",
+    "questions": [
+      {
+        "text": "Which of these activities do you enjoy the most?",
+        "options": [
+          "Solving complex mathematical problems",
+          "Designing creative visuals or interfaces",
+          "Helping and caring for others",
+          "Analyzing data and patterns",
+          "Leading and organizing teams"
+        ]
+      },
+      {
+        "text": "What type of work environment do you prefer?",
+        "options": [
+          "Structured and predictable",
+          "Creative and flexible",
+          "Fast-paced and dynamic",
+          "Quiet and focused",
+          "Collaborative and team-oriented"
+        ]
+      },
+      {
+        "text": "Which skills do you consider your strongest?",
+        "options": [
+          "Logical reasoning and analysis",
+          "Creativity and artistic ability",
+          "Communication and empathy",
+          "Technical and computer skills",
+          "Leadership and decision-making"
+        ]
+      },
+      {
+        "text": "What subjects interest you the most?",
+        "options": [
+          "Mathematics and physics",
+          "Arts and design",
+          "Psychology and sociology",
+          "Computer science and technology",
+          "Business and economics"
+        ]
+      },
+      {
+        "text": "How do you approach problem-solving?",
+        "options": [
+          "Systematically, with step-by-step analysis",
+          "Creatively, with out-of-the-box thinking",
+          "Collaboratively, by discussing with others",
+          "Technically, using tools and technology",
+          "Strategically, considering the big picture"
+        ]
+      },
+      {
+        "text": "What type of projects do you enjoy working on?",
+        "options": [
+          "Research and analysis projects",
+          "Creative and design projects",
+          "Community service projects",
+          "Technical and coding projects",
+          "Business development projects"
+        ]
+      },
+      {
+        "text": "Which of these values is most important to you in a career?",
+        "options": [
+          "Intellectual challenge",
+          "Creative expression",
+          "Helping others",
+          "Innovation and technology",
+          "Financial success"
+        ]
+      },
+      {
+        "text": "How do you prefer to learn new things?",
+        "options": [
+          "Through reading and research",
+          "Through hands-on experimentation",
+          "Through discussion and collaboration",
+          "Through online courses and tutorials",
+          "Through mentorship and observation"
+        ]
+      },
+      {
+        "text": "What kind of impact do you want to have through your work?",
+        "options": [
+          "Scientific or technological advancement",
+          "Aesthetic or cultural contribution",
+          "Improving people's lives and wellbeing",
+          "Creating efficient systems and solutions",
+          "Building successful organizations"
+        ]
+      },
+      {
+        "text": "Which of these tasks would you find most satisfying?",
+        "options": [
+          "Solving a complex equation",
+          "Designing a beautiful user interface",
+          "Counseling someone through a difficult time",
+          "Building a software application",
+          "Closing a business deal"
+        ]
+      },
+      {
+        "text": "How do you handle pressure and deadlines?",
+        "options": [
+          "By carefully planning and organizing my work",
+          "By thinking creatively to find solutions",
+          "By seeking support and collaboration",
+          "By focusing on technical solutions",
+          "By prioritizing and delegating tasks"
+        ]
+      }
+    ]
   }
 }

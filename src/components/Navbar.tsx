@@ -88,6 +88,13 @@ const Navbar: React.FC = () => {
               <User className="h-4 w-4 mr-2" />
               {t('nav.profile')}
             </Link>
+
+            <Link
+              to="/login"
+              className="ml-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-sm transition-colors"
+            >
+              Log In
+            </Link>
           </div>
         </div>
         </div>
@@ -130,6 +137,14 @@ const Navbar: React.FC = () => {
                   {label}
                 </Link>
               ))}
+              <Link
+                to="/login"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center px-3 py-2 mt-2 rounded-md text-sm font-medium transition-colors text-white bg-blue-600 hover:bg-blue-700"
+              >
+                <User className="h-4 w-4 mr-3" />
+                Log In
+              </Link>
             </div>
           </div>
         )}

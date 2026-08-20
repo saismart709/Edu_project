@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Play, CheckCircle, Clock, Award, Target,
-  HelpCircle, RotateCcw, Trophy, BookOpen, Dumbbell,
+  HelpCircle, RotateCcw, Trophy, BookOpen, Dumbbell, Loader,
 } from 'lucide-react';
 import { useUser } from '../context/UserContext';
+import { generateAIQuiz, AIQuizQuestion } from '../services/aiService';
 
 // ─────────────────────────────── Types ──────────────────────────────────────
 
@@ -544,22 +545,66 @@ const ExerciseView: React.FC<ExerciseViewProps> = ({ title, data, onClose }) => 
 
 // ──────────────────────── Quiz View Component ────────────────────────────────
 
-interface QuizViewProps { onClose: () => void; }
+interface QuizViewProps { onClose: () => void; topic: string; }
 
-const QuizView: React.FC<QuizViewProps> = ({ onClose }) => {
+const QuizView: React.FC<QuizViewProps> = ({ onClose, topic }) => {
+  const [questions, setQuestions] = useState<AIQuizQuestion[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [showExplanation, setShowExplanation] = useState(false);
   const [quizFinished, setQuizFinished] = useState(false);
 
-  const total = pythonQuizQuestions.length;
-  const q = pythonQuizQuestions[currentQuestion];
-  const chosen = selectedAnswers[q.id];
+  useEffect(() => {
+    // If it's the python module, we could use static, but let's always use AI
+    generateAIQuiz(topic)
+      .then(fetchedQuestions => {
+        setQuestions(fetchedQuestions);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error(err);
+        setError("Failed to generate quiz with AI. Please try again later.");
+        setLoading(false);
+      });
+  }, [topic]);
+
+  if (loading) {
+    return (
+      <div className="bg-white rounded-xl shadow-lg p-12 mb-6 flex flex-col items-center justify-center">
+        <Loader className="h-10 w-10 text-blue-600 animate-spin mb-4" />
+        <h3 className="text-lg font-semibold text-gray-800">Generating AI Quiz...</h3>
+        <p className="text-gray-500 text-sm mt-2">Crafting custom questions for "{topic}"</p>
+      </div>
+    );
+  }
+
+  if (error || questions.length === 0) {
+    return (
+      <div className="bg-white rounded-xl shadow-lg p-8 mb-6 text-center">
+        <div className="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+          <RotateCcw className="h-8 w-8 text-red-500" />
+        </div>
+        <h3 className="text-lg font-semibold text-gray-900 mb-2">Oops!</h3>
+        <p className="text-gray-600 mb-6">{error || "No questions generated."}</p>
+        <button onClick={onClose} className="px-5 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium">
+          Back to Lessons
+        </button>
+      </div>
+    );
+  }
+
+  const total = questions.length;
+  const q = questions[currentQuestion];
+  const chosen = selectedAnswers[q.id] || selectedAnswers[currentQuestion];
   const isCorrect = chosen === q.correctAnswer;
 
   const handleSelect = (label: string) => {
     if (chosen) return;
-    setSelectedAnswers(prev => ({ ...prev, [q.id]: label }));
+    // use currentQuestion index as key since AI ids might not be consistent
+    setSelectedAnswers(prev => ({ ...prev, [currentQuestion]: label }));
     setShowExplanation(true);
   };
 
@@ -577,7 +622,7 @@ const QuizView: React.FC<QuizViewProps> = ({ onClose }) => {
   };
 
   const score = Object.entries(selectedAnswers).filter(
-    ([id, ans]) => pythonQuizQuestions.find(q => q.id === Number(id))?.correctAnswer === ans
+    ([indexStr, ans]) => questions[Number(indexStr)]?.correctAnswer === ans
   ).length;
 
   const percentage = Math.round((score / total) * 100);
@@ -600,7 +645,7 @@ const QuizView: React.FC<QuizViewProps> = ({ onClose }) => {
           {passed ? '🎉 Great Job!' : 'Keep Practicing!'}
         </h2>
         <p className="text-gray-500 mb-6">
-          {passed ? "You've passed the Python Knowledge Check!" : 'Review the lessons and try again to improve your score.'}
+          {passed ? `You've passed the ${topic} Knowledge Check!` : 'Review the lessons and try again to improve your score.'}
         </p>
         <div className="flex justify-center mb-8">
           <div className={`w-32 h-32 rounded-full border-8 flex flex-col items-center justify-center ${passed ? 'border-green-400' : 'border-orange-400'}`}>
@@ -609,11 +654,11 @@ const QuizView: React.FC<QuizViewProps> = ({ onClose }) => {
           </div>
         </div>
         <div className="text-left mb-8 space-y-3">
-          {pythonQuizQuestions.map(qItem => {
-            const ans = selectedAnswers[qItem.id];
+          {questions.map((qItem, index) => {
+            const ans = selectedAnswers[index];
             const correct = ans === qItem.correctAnswer;
             return (
-              <div key={qItem.id} className={`flex items-start gap-3 p-3 rounded-lg ${correct ? 'bg-green-50' : 'bg-red-50'}`}>
+              <div key={index} className={`flex items-start gap-3 p-3 rounded-lg ${correct ? 'bg-green-50' : 'bg-red-50'}`}>
                 <span className={`mt-0.5 flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white ${correct ? 'bg-green-500' : 'bg-red-400'}`}>
                   {correct ? '✓' : '✗'}
                 </span>
@@ -646,7 +691,7 @@ const QuizView: React.FC<QuizViewProps> = ({ onClose }) => {
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
           <HelpCircle className="h-5 w-5 text-blue-600" />
-          <span className="font-semibold text-gray-700">Python Knowledge Check</span>
+          <span className="font-semibold text-gray-700">{topic} - AI Knowledge Check</span>
         </div>
         <span className="text-sm text-gray-500">Question {currentQuestion + 1} of {total}</span>
       </div>
@@ -1027,9 +1072,9 @@ const SkillBooster: React.FC = () => {
           />
         )}
 
-        {/* Active Panel — Quiz (Python only) */}
-        {activePanel?.kind === 'quiz' && selectedModule.id === 'python-basics' && (
-          <QuizView onClose={() => setActivePanel(null)} />
+        {/* Active Panel — Quiz */}
+        {activePanel?.kind === 'quiz' && (
+          <QuizView topic={selectedModule.title} onClose={() => setActivePanel(null)} />
         )}
 
         {/* Lessons List */}
